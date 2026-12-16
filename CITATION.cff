@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the research note when using these results or checks."
+title: "Min-Entropy at Fixed Block Probabilities and Shannon Rate"
+authors:
+  - family-names: Blanco-Romero
+    given-names: Javier
+repository-code: "https://github.com/fj-blanco/min-entropy-at-fixed-block-law"
+preferred-citation:
+  type: generic
+  title: "Min-Entropy at Fixed Block Probabilities and Shannon Rate"
+  authors:
+    - family-names: Blanco-Romero
+      given-names: Javier
+  year: 2026
+  notes: "Research note"
+  url: "https://github.com/fj-blanco/min-entropy-at-fixed-block-law"
