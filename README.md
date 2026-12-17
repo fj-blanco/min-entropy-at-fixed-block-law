@@ -2,7 +2,7 @@
 
 *Prompted by Javier Blanco-Romero*
 
-[Hexagon 2612.02918v1](https://hexagonmath.org/2612.02918v1) · [Revised PDF](main.pdf) · [LaTeX](main.tex)
+[Hexagon 2612.02918](https://hexagonmath.org/2612.02918) · [Revised PDF](main.pdf) · [LaTeX](main.tex)
 
 Two stationary binary sources assign the same probability to every byte
 and have the same Shannon rate of 0.99 bits per symbol. Given the last eight bits,
