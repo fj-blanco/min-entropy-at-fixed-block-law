@@ -69,13 +69,19 @@ def check(b, exponent):
     assert abs(max(candidates) * D(2) ** LENGTH - 1) < TOL
     per_sample = min(-max(candidates).ln() / LOG2 / LENGTH, D(1))
     assert abs(per_sample - 1) < TOL
+
+    # Success probability of the best next-bit guess given the context.
+    predict = sum(max(prob for _, prob in row) for row in rows) / N
     print(
         f"b={b}  p={p:.10f}  q={q:.10f}  Shannon={rate:.10f}  "
+        f"next-bit guess = {predict:.4f}  "
         f"block min-entropy({LENGTH}) = {exponent} bits  "
         f"Markov estimate = {per_sample:.0f} bit/sample ({LENGTH} bits per block)"
     )
+    return predict
 
 
 if __name__ == "__main__":
-    check(D("0.01"), D("9.2"))
-    check(D("0.8"), D("104"))
+    first = check(D("0.01"), D("9.2"))
+    second = check(D("0.8"), D("104"))
+    assert first < second  # the first source is harder to predict bit by bit

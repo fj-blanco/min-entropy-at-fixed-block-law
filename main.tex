@@ -22,6 +22,7 @@
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\HH}{h_{\mathrm{Sh}}}
 \newcommand{\hmin}{h_\infty}
 \newcommand{\Hb}{H_{\mathrm{bin}}}
@@ -40,73 +41,126 @@
 \maketitle
 
 \begin{abstract}
-We fix the probabilities of all words of a given length and ask which min-entropy rates are compatible with a prescribed Shannon entropy rate. We consider stationary Markov sources of arbitrary finite order with full support on the strongly connected graph of allowed words. At every positive Shannon rate below the maximum allowed by the block probabilities, the min-entropy rates fill the open interval from zero to that Shannon rate. Even arbitrarily close to the maximum from below, these data give no positive lower bound on the min-entropy rate. At the maximum, the source is unique. We illustrate the distinction with the Markov estimate of NIST SP 800-90B. For uniform binary blocks, we determine up to an additive constant how much memory is needed to keep the min-entropy rate fixed as the Shannon rate approaches one bit per symbol.
+Which min-entropy rates are possible if we know the Shannon entropy rate and the probabilities of all blocks of a given length? We consider stationary sources of finite Markov order with full support on a strongly connected graph of allowed blocks. At the maximum Shannon rate, the block probabilities determine the entire source. At any positive Shannon rate below the maximum, however close to it, the possible min-entropy rates fill the open interval from zero to that rate. For uniform binary blocks, fix a min-entropy rate strictly between zero and one. As the gap between the Shannon rate and one bit per symbol tends to zero, the minimum memory equals the larger of the block length and the base-two logarithm of the reciprocal of this gap, up to an additive constant. The logarithmic lower bound holds without the uniformity assumption. The min-entropy rate is discontinuous at the fair coin even along sequences whose Shannon rates tend to one and whose block distributions eventually become exactly uniform at each fixed length.
 \end{abstract}
 
-\noindent\textbf{Keywords:} Min-entropy, Shannon entropy rate, Markov sources, block probabilities, finite memory, entropy source evaluation.
+\noindent\textit{Keywords} \quad Min-entropy rate, Shannon entropy rate, Markov sources, block probabilities, finite memory, discontinuity.
 
-\section{Achievable Shannon and min-entropy rates}
+\section{Introduction}\label{sec:intro}
 
-Consider two stationary binary sources of Markov order $8$. For each source, the last eight bits determine the law of the next bit. Both assign probability $1/256$ to every byte and have Shannon entropy rate $0.99$ bits per symbol. An observer gets one guess for the next $128$ bits without seeing the past. Under both sources the all-zero word is an optimal guess, yet its probabilities of success are
+Consider two stationary binary sources of Markov order $8$. In each source the last eight bits determine the probability that the next bit is zero. Both sources assign probability $1/256$ to every byte and have Shannon entropy rate $0.99$ bits per symbol.
+
+Suppose we have one guess for the next $128$ bits without seeing the past. In both sources an optimal guess is a string of zeros. The probabilities of guessing correctly are
 \[
  2^{-9.2}\qquad\text{and}\qquad 2^{-104}.
 \]
-In either source, the first eight zeros cost eight bits of min-entropy. The next $120$ zeros cost $1.2$ more bits in the first source and $96$ in the second. The same byte probabilities and Shannon rate thus allow a factor of $2^{94.8}$ in guessing probability.
+The first eight zeros cost eight bits of min-entropy in either source. The remaining $120$ zeros cost $1.2$ bits in the first source and $96$ in the second. The same guess is $2^{94.8}$ times as likely to succeed in the first source.
 
-The Markov estimate of NIST SP 800-90B~\cite[Sec.~6.3.3]{sp80090b} uses single-bit and adjacent-pair frequencies to fit a first-order chain. It computes the largest probability of a $128$-bit word under that model, takes its negative base-two logarithm and divides by $128$, capping the per-sample estimate at $1$.
+Given the last eight bits, the next bit is harder to predict in the first source. The best guess succeeds about $53.4\%$ of the time in the first source and $55.9\%$ in the second. In the first source the two contexts ending in seven zeros are strongly biased. At a random time their combined probability is $2/256$. In a run of zeros, every step after the eighth starts from the all-zero context. We construct both sources explicitly in Section~\ref{sec:memory}.
 
-In both sources every adjacent pair has probability $1/4$. Given these exact probabilities, the fitted chain is a fair coin. The estimate is one bit per sample, corresponding to $128$ bits for the block. The actual block min-entropies are $9.2$ and $104$ bits. Our comparison concerns a fixed block length. The $t$-tuple estimate in the same standard~\cite[Sec.~6.3.5]{sp80090b}, for example, chooses the tuple length $t$ from the data.
+The min-entropy rate measures how fast the probability of the most likely word decays with its length. The two sources have min-entropy rates of $0.01$ and $0.80$ bits per symbol. How far can these rates vary if we keep the bytes uniform and the Shannon rate at $0.99$?
 
-How widely can the min-entropy rate vary if we know the exact probabilities of all blocks of a given length and the Shannon rate, but have no upper bound on the memory?
+The full interval $(0,0.99)$ is possible. More generally, fix the probabilities of all blocks of length $k$ and consider stationary sources of finite Markov order with full support on a strongly connected graph. At any positive Shannon rate below the maximum, every min-entropy rate strictly between zero and the Shannon rate is attainable (Theorem~\ref{thm:range}). At the maximum, the block probabilities determine the entire source.
 
-Consider a stationary source $X=(X_t)_{t\in\mathbb Z}$, where $X_t$ is the letter emitted at time $t$ from a finite alphabet. Write $X_i^j=(X_i,\ldots,X_j)$ for the block from time $i$ to time $j$, empty if $j<i$. We use the same notation for letters of a word. A source has \emph{order $R$} if the last $R$ letters, called the context, suffice to determine the conditional law of the next letter. Its \emph{memory} is the least such integer $R\ge0$.
+Increasing the memory lets us make the two exceptional contexts rarer while keeping their bias fixed. For uniform $k$-blocks, fix a min-entropy rate $0<b<1$ and write $1-\delta$ for the Shannon rate. As the deficit $\delta>0$ tends to zero, the minimum memory is $\max\{k,\log_2(1/\delta)\}$ up to an additive constant depending only on $b$ (Theorem~\ref{thm:memory}). The logarithmic lower bound holds for all stationary binary sources of finite order with these rates.
+
+\Needspace{8\baselineskip}
+The Markov estimate of NIST SP 800-90B~\cite[Sec.~6.3.3]{sp80090b} fits a first-order chain to single-bit and adjacent-pair frequencies. It divides the min-entropy of a $128$-bit block under the fitted chain by $128$ and caps the result at one bit per sample. In the opening example, every adjacent pair has probability $1/4$ in both sources. These exact probabilities give a fair coin and an estimate of one bit per sample, or $128$ bits for the block. The actual block min-entropies are $9.2$ and $104$ bits. The $t$-tuple estimate in the same standard~\cite[Sec.~6.3.5]{sp80090b} chooses the tuple length $t$ from the data and can use blocks longer than eight bits.
+
+\section{Related work}\label{sec:related}
+
+Wu et al.~\cite[Theorem~3.27]{wu} construct a stationary ergodic binary process with positive Shannon rate and zero R\'enyi entropy rate at every finite order above one. Its min-entropy rate is also zero, since the min-entropy of each block is at most its collision entropy (R\'enyi entropy of order two). Their process has infinite memory.
+
+A chain studied by Sk\'orski~\cite[App.~B.1]{skorski} illustrates the effect of a single biased context. For an integer $d\ge1$, write $0^d$ for a run of $d$ zeros. The chain tosses a fair coin except after $0^d$, where the probability of another zero is $p$ with $1/2<p<1$. As Sk\'orski observes, its min-entropy rate is $-\log_2 p$.
+
+After a one, the mean waiting time for $0^d$ is $2(2^d-1)$ fair tosses. The mean return time to $0^d$ is therefore $1+2(1-p)(2^d-1)$. By Kac's formula the stationary probability of $0^d$ is $1/(1+2(1-p)(2^d-1))$, which tends to zero as $d$ grows at fixed $p$. The Shannon rate tends to one, so each fixed block distribution approaches uniformity. In Section~\ref{sec:memory}, biasing a second context in the opposite direction keeps the prescribed block probabilities exactly uniform.
+
+Goldstein et al.~\cite[Sec.~2.1]{goldstein} discuss the Markov extension that maximizes entropy for a prescribed block distribution. To keep the same distribution and change the probabilities of longer blocks, Crespi, Cybenko and Giani~\cite[Eqs.~(6)--(8)]{crespi} solve separate linear systems for each overlap of length $k-1$ between consecutive $k$-blocks. The binary sources in Section~\ref{sec:memory} satisfy constraints of this form. Ryabko's two-faced processes~\cite[Theorem~1]{ryabko} have uniform $k$-blocks and an adjustable Shannon rate. Each row of transition probabilities is a permutation of $(\rho,1-\rho)$ for a fixed $0<\rho<1$. Choosing a most probable transition at every step gives a min-entropy rate of $-\log_2\max\{\rho,1-\rho\}$. In this family the Shannon rate thus determines the min-entropy rate.
+
+Dong, Hou and Tian~\cite[Theorem~6.11(III) and Corollary~6.13]{dong} and Hou et al.~\cite[Theorem~5.5]{hou} prescribe the averages of finitely many continuous functions together with the entropy of an ergodic measure. On the two-sided shift of allowed sequences, the average of each $k$-block indicator is the probability of that block. The feasible averages are the balanced probability flows of Section~\ref{subsec:setting}. A distribution positive on every allowed block lies in the relative interior of this set, as required by Hou et al. For Dong, Hou and Tian, a minimal set of edge weights determining the flow gives independent coordinates in which the point is interior.
+
+Both results yield ergodic measures with the prescribed block probabilities and any positive Shannon rate below the maximum, with full support in the first case. Neither requires finite memory or controls the min-entropy rate. We have not found in these works the exact range of min-entropy rates under the constraints of Theorem~\ref{thm:range} or the sharp memory bound of Theorem~\ref{thm:memory}.
+
+
+\section{Setting and main results}\label{sec:results}
+
+\subsection{Sources and block probabilities}\label{subsec:setting}
+
+Consider a stationary source $X=(X_t)_{t\in\mathbb Z}$, where $X_t$ is the letter emitted at time $t$ from a finite alphabet. Write $X_i^j=(X_i,\ldots,X_j)$ for the block from time $i$ to time $j$, empty if $j<i$. We use the same notation for blocks within a word. For an integer $R\ge0$, a source has \emph{order $R$} if the last $R$ letters, called the context, suffice to determine the conditional distribution of the next letter given the entire past. Its \emph{memory} is the least such $R$.
 
 Write $\Prb$ for probability, $H$ for Shannon entropy in bits and $H(\cdot\mid\cdot)$ for conditional entropy. All logarithms are to base two unless written $\ln$. For each block length $n$, let $w$ range over all words of length $n$. The Shannon rate $\HH(X)$ and min-entropy rate $\hmin(X)$ are
 \[
  \HH(X)=\lim_{n\to\infty}\frac{H(X_1^n)}{n},\qquad
  \hmin(X)=\lim_{n\to\infty}-\frac1n\log\max_w\Prb(X_1^n=w).
 \]
-Section~\ref{subsec:boundary} proves existence of the second limit for the sources considered here. We omit the argument $X$ when the source is clear.
+We omit the argument $X$ when the source is clear. Lemma~\ref{lem:cycle} proves existence of the second limit for the sources in Theorem~\ref{thm:range}.
 
-Fix an integer $k\ge1$ and a probability law $\mu$ on words of length $k$. Form a directed graph $G=(V,E)$ with edge set $E$ consisting of the $k$-words of positive probability. Each edge runs from its $(k-1)$-prefix to its $(k-1)$-suffix, and $V$ consists of their endpoints. For $k=1$ the edges are loops at the empty word. We assume that $G$ is strongly connected and $\mu$ is stationary, meaning that the incoming and outgoing weights balance at every vertex.
+For a stationary source of order $R$ and a block length $n>R$, the entropy chain rule gives
+\[
+ H(X_1^n)=H(X_1^R)+(n-R)H(X_{R+1}\mid X_1^R).
+\]
+Each letter after the first $R$ depends only on the preceding $R$ letters, and stationarity makes the entropy contributions equal. Dividing by $n$ and taking the limit gives $\HH(X)=H(X_{R+1}\mid X_1^R)$. For $R=0$ the conditioning block is empty.
+
+Fix an integer $k\ge1$ and a probability distribution $\mu$ on words of length $k$. Form a directed graph $G=(V,E)$ whose edges $e\in E$ are the $k$-words of positive probability, with weights $\mu(e)$. Each edge runs from its $(k-1)$-prefix to its $(k-1)$-suffix. The vertex set $V$ consists of their endpoints. For $k=1$ the edges are loops at the empty word. We assume that $G$ is strongly connected and $\mu$ is stationary, meaning that the incoming and outgoing weights balance at every vertex. Nonnegative edge weights of total mass one with this balance property are called \emph{balanced probability flows} on $G$.
 
 A walk spells a word by appending the last letter of each edge. A word is \emph{allowed} if it occurs in such a sequence. For words of length at least $k$ this means that every $k$-block belongs to $E$. A source has \emph{full support on $G$} if precisely the allowed words have positive probability.
 
-Let $P_\mu$ be the order-$(k-1)$ Markov source that chooses each outgoing edge in proportion to its $\mu$-weight. By balance, the total outgoing weights form a stationary vertex law, so $P_\mu$ has $k$-block law $\mu$. Denote its Shannon rate by $s(\mu)=H_\mu(X_k\mid X_1^{k-1})$, the conditional entropy of the last letter given the preceding $k-1$ letters under $\mu$.
+Let $P_\mu$ be the stationary Markov source of order $k-1$ that chooses each outgoing edge in proportion to its $\mu$-weight. By balance, the total outgoing weight at each vertex is its stationary probability, so the $k$-block distribution of $P_\mu$ is $\mu$.
+
+For a block $X_1^k$ drawn from $\mu$, write $H_\mu(X_k\mid X_1^{k-1})$ for the entropy of its last letter given the preceding $k-1$ letters. Applying the chain rule above with $R=k-1$ gives
+\[
+ s(\mu):=\HH(P_\mu)=H_\mu(X_k\mid X_1^{k-1}).
+\]
+Every source with $k$-block distribution $\mu$ has this same conditional entropy. Its Shannon rate is smaller if the earlier past changes the conditional distribution of the next letter with positive probability.
+
+\subsection{The range of min-entropy rates}\label{subsec:region}
 
 \begin{theorem}\label{thm:range}
-Let $X$ range over stationary sources of finite Markov order with $k$-block law $\mu$ and full support on $G$. Write $a=\HH(X)$ for the Shannon rate and $b=\hmin(X)$ for the min-entropy rate. Only $P_\mu$ attains the maximum Shannon rate $s(\mu)$. The set of achievable pairs $(a,b)$ is
+Let $X$ range over stationary sources of finite Markov order with $k$-block distribution $\mu$ and full support on $G$. Write $a=\HH(X)$ for the Shannon rate and $b=\hmin(X)$ for the min-entropy rate. Then $a\le s(\mu)$, and only $P_\mu$ attains $a=s(\mu)$. For every $0<a<s(\mu)$,
+\[
+ \{\hmin(X):\HH(X)=a\}=(0,a).
+\]
+Equivalently, the set of achievable pairs $(a,b)$ is
 \begin{equation}\label{eq:range}
  \{(a,b):0<b<a<s(\mu)\}\ \cup\
  \{(s(\mu),\hmin(P_\mu))\}.
 \end{equation}
 \end{theorem}
 
-For $s(\mu)>0$, the range of compatible min-entropy rates changes discontinuously at the maximum Shannon rate. At $a=s(\mu)$ we know the source exactly. At every $0<a<s(\mu)$, however close to the maximum, the min-entropy rate can be arbitrarily close to either $0$ or $a$. An estimate $\hat b$ of $b$ based only on $\mu$ and $a$ then has worst-case absolute error
+When $s(\mu)>0$, the interval $(0,a)$ grows wider as $a$ approaches $s(\mu)$ from below. At $a=s(\mu)$ the only possible min-entropy rate is $\hmin(P_\mu)$.
+
+For $0<a<s(\mu)$, any real estimate $\hat b$ of $b$ based only on $\mu$ and $a$ has worst-case absolute error
 \[
  \sup_{0<b<a}|b-\hat b|=\max\{\hat b,a-\hat b\}\ge a/2.
 \]
-Reporting the midpoint $\hat b=a/2$ attains this bound. In particular, the exact $k$-block law and any Shannon rate $0<a<s(\mu)$ cannot certify a positive lower bound on $b$. The population probabilities used in the Markov example are determined by the $2$-block law. If we know an upper bound $R$ on the order, the $(R+1)$-block law suffices to determine every transition probability on the support and hence $\hmin$.
+The midpoint $\hat b=a/2$ attains the bound. The smallest worst-case error thus approaches $s(\mu)/2$ and drops to zero at the maximum. For uniform bytes the drop is half a bit per symbol. If the memory is at most $R$, the $(R+1)$-block probabilities determine every transition on the support and hence $\hmin$.
 
-The two rates can differ this much because the Shannon rate weights each context by how often it occurs, while a long guess can visit the same rare context at every step. Write $0^n$ for a run of $n$ zeros. In the opening example, the context $0^8$ has stationary probability $1/256$, yet it determines the probability of every subsequent zero in the run.
+\subsection{Memory needed for uniform binary blocks}\label{subsec:memory-result}
 
-Goldstein et al.~\cite[Sec.~2.1]{goldstein} discuss the maximum-entropy Markov extension of a block law. Ryabko's two-faced binary processes~\cite[Theorem~1]{ryabko} have uniform $k$-blocks and adjustable Shannon rate. For a fixed parameter $0<\rho<1$, every row of transition probabilities is a permutation of $(\rho,1-\rho)$. Choosing a most probable transition at every step gives $\hmin=-\log\max\{\rho,1-\rho\}$, so the Shannon rate already fixes $\hmin$ in this family.
+For uniform binary $k$-blocks the maximum Shannon rate is one bit per symbol. Write $\delta=1-a$ for the deficit from this maximum.
 
-Dong, Hou and Tian~\cite[Theorem~6.11(III) and Corollary~6.13]{dong} and Hou et al.~\cite[Theorem~5.5]{hou} prescribe both the averages of finitely many continuous functions and the entropy of an ergodic measure. On the two-sided shift of sequences allowed by $G$, the indicator that the current $k$-block equals an edge has mean equal to its block probability. The feasible means are the balanced probability flows on $G$, nonnegative edge weights of total mass one with equal incoming and outgoing weights at each vertex. Since $\mu$ is positive on $E$, it lies in the relative interior of this set. Hou et al.\ state their result at relative interior points. For Dong, Hou and Tian, choose a minimal set of edge weights that determines the flow. These are independent coordinates on the affine hull, so the projection of $\mu$ is an interior point of the projected set. Both results then give ergodic measures with block law $\mu$ and any Shannon rate in $(0,s(\mu))$, with full support in the first case. Neither result prescribes the min-entropy rate or requires finite Markov order.
+\begin{theorem}\label{thm:memory}
+Fix a min-entropy rate $0<b<1$. Given $k\ge1$ and a sufficiently small Shannon deficit $\delta>0$, consider stationary binary Markov sources with full support, uniform $k$-blocks, Shannon rate $1-\delta$ and min-entropy rate $b$. Their minimum memory $R_{\min}$ satisfies, uniformly in $k$,
+\[
+ R_{\min}=\max\{k,\log(1/\delta)\}+O_b(1)
+ \qquad(\delta\downarrow0).
+\]
+Here $O_b(1)$ denotes an error bounded in absolute value by a constant depending only on $b$.
+\end{theorem}
 
-For general stationary ergodic processes, Wu et al.~\cite[Theorem~3.27]{wu} construct a binary example with positive Shannon rate and zero R\'enyi entropy rate at every finite order above one. Its min-entropy rate is also zero, since block min-entropy is bounded above by collision entropy (R\'enyi entropy of order two). Theorem~\ref{thm:range} prescribes the block law and both rates jointly within finite-order Markov sources with full support on $G$.
+Each extra bit of memory in the construction of Section~\ref{sec:memory} halves the combined probability of the two most biased contexts. For the converse, a fixed $b<1$ forces a bias in at least one context. As $\delta$ tends to zero this context must become rare. The proof bounds how quickly its probability can fall by following its successive prefixes.
 
-Section~\ref{sec:memory} constructs the opening example and proves Proposition~\ref{prop:memory}. For uniform binary blocks, the Shannon deficit $\delta=1-a$ measures the gap from the fair coin's rate. At fixed $0<b<1$, the minimum memory differs from $\max\{k,\log(1/\delta)\}$ by a bounded amount as $\delta\downarrow0$. Section~\ref{sec:proof} proves Theorem~\ref{thm:range} for general $G$.
+The logarithmic bound uses only the two rates. Every stationary binary source of finite order $R$ with Shannon rate $1-\delta$ and min-entropy rate at most $b$ satisfies $R\ge\log(1/\delta)-O_b(1)$. Uniform $k$-blocks impose the additional constraint $R\ge k$. Without that constraint, Sk\'orski's chain attains the logarithmic order as $d$ grows.
 
-\section{Memory required for uniform binary blocks}\label{sec:memory}
+\section{Binary sources with one exceptional suffix}\label{sec:memory}
 
-\subsection{A binary source with one exceptional suffix}
+\subsection{Copy-or-flip sources}
 
-The two sources distribute the same Shannon deficit of $0.01$ bits per symbol differently. We vary the bias in the two contexts ending in seven zeros while keeping all $256$ bytes equally likely.
+To keep all $256$ bytes equally likely, we pair contexts that differ only in their oldest bit. The two contexts ending in seven zeros will determine the probability of a long run of zeros.
 
-Take an integer $R\ge\max\{k,2\}$ and write the context as $(v,z)$, where $v$ is the oldest bit and $z$ is the suffix of length $R-1$. For each suffix $z$ choose a copy probability $p_z\in(0,1)$. Emit $v$ with probability $p_z$ and $1-v$ otherwise.
+To construct a binary source $X$, take an integer $R\ge\max\{k,2\}$ and write the context as $(v,z)$, where $v$ is the oldest bit and $z$ is the suffix of length $R-1$. For each suffix $z$ choose a copy probability $p_z\in(0,1)$. Emit $v$ with probability $p_z$ and $1-v$ otherwise.
 
-If the emitted bit is $y$, the next context is $(z,y)$. Its two predecessors are $(y,z)$ and $(1-y,z)$. One reaches $(z,y)$ by copying, the other by flipping. Their transition probabilities sum to $p_z+(1-p_z)=1$, so the uniform law on $R$-words is stationary. In particular every $k$-block has probability $2^{-k}$.
+If the emitted bit is $y$, the next context is $(z,y)$. Its two predecessors are $(y,z)$ and $(1-y,z)$. One reaches $(z,y)$ by copying, the other by flipping. Their transition probabilities sum to $p_z+(1-p_z)=1$, so the uniform distribution on $R$-words is stationary. In particular every $k$-block has probability $2^{-k}$.
 
 Use two copy probabilities $p$ and $q$ with $1/2\le q\le p<1$. Reserve $p$ for the all-zero suffix and use $q$ elsewhere, so
 \[
@@ -119,9 +173,9 @@ All transitions have positive probability, and none exceeds $p$. Once the last $
 \[
  \max_w\Prb(X_1^n=w)=\Prb(X_1^n=0^n)=2^{-R}p^{n-R}.
 \]
-It follows that $\hmin=-\log p$. We can now adjust the Shannon rate by varying $q$ alone.
+The min-entropy rate $\hmin=-\log p$ depends only on $p$. This leaves $q$ free to adjust the Shannon rate.
 
-For a bit with probability $r$ of being one, write $\Hb(r)=-r\log r-(1-r)\log(1-r)$ for its binary entropy, with $0\log 0=0$. Each of the two contexts ending in $0^{R-1}$ has entropy deficit $\Delta=1-\Hb(p)$. Their combined stationary mass is $2^{1-R}$, and the remaining contexts have deficit $1-\Hb(q)$. The overall Shannon deficit is therefore
+For a bit with probability $r\in[0,1]$ of being one, write $\Hb(r)=-r\log r-(1-r)\log(1-r)$ for its binary entropy, with $0\log 0=0$. Each of the two contexts ending in $0^{R-1}$ has entropy deficit $\Delta=1-\Hb(p)$. Their combined stationary mass is $2^{1-R}$, and the remaining contexts have deficit $1-\Hb(q)$. The overall Shannon deficit is therefore
 \begin{equation}\label{eq:deficit}
  \delta=1-\HH=2^{1-R}\Delta+(1-2^{1-R})(1-\Hb(q)).
 \end{equation}
@@ -135,33 +189,22 @@ To recover the opening example, take $R=k=8$, $\delta=0.01$ and set $p=2^{-b}$ t
  0.80 & 0.57435 & 0.55866 & 2^{-8-96}=2^{-104}
 \end{array}
 \]
-Both sources have memory exactly $8$. Changing the oldest bit from $0$ to $1$ while keeping the last seven bits zero changes the probability of the next zero from $p$ to $1-p$. Their block laws first differ at length nine, where, for instance, $\Prb(X_1^9=0^9)=2^{-8-b}$.
+Both sources have memory exactly $8$. Changing the oldest bit from $0$ to $1$ while keeping the last seven bits zero changes the probability of the next zero from $p$ to $1-p$. Their block probabilities first differ at length nine. For instance, $\Prb(X_1^9=0^9)=2^{-8-b}$. Averaged over the contexts, the best next-bit guess succeeds with probability $2^{-7}p+(1-2^{-7})q$, giving the rounded values $53.4\%$ and $55.9\%$ in Section~\ref{sec:intro}.
 
-\subsection{Minimum memory at fixed min-entropy rate}
-
-In this family, each extra bit of memory halves the stationary mass of the two exceptional contexts. How much memory could we save by distributing the bias differently?
-
-\begin{proposition}\label{prop:memory}
-Fix a min-entropy rate $0<b<1$. Given $k\ge1$ and a sufficiently small Shannon deficit $\delta>0$, consider stationary binary Markov sources with full support, uniform $k$-blocks, Shannon rate $1-\delta$ and min-entropy rate $b$. Their minimum memory $R_{\min}$ satisfies, uniformly in $k$,
-\[
- R_{\min}=\max\{k,\log(1/\delta)\}+O_b(1)
- \qquad(\delta\downarrow0).
-\]
-Here $O_b(1)$ denotes an error bounded in absolute value by a constant depending only on $b$.
-\end{proposition}
+\subsection{Proof of Theorem~\ref{thm:memory}}
 
 \begin{proof}
-For the upper bound, take $p=2^{-b}$ in the construction above, so $\Delta=1-\Hb(p)>0$. For $0<\delta<\Delta$, choose
+With $p=2^{-b}$ the entropy deficit at each exceptional context is $\Delta=1-\Hb(p)>0$. For $0<\delta<\Delta$, we limit their combined contribution to at most $\delta$ by choosing
 \[
  R=\max\{k,\lceil 1+\log(\Delta/\delta)\rceil\}.
 \]
 Then $R\ge 2$ and $2^{1-R}\Delta\le\delta<\Delta$. Solving~\eqref{eq:deficit} for $q$ gives $R_{\min}\le\max\{k,\log(1/\delta)\}+O_b(1)$.
 
-For the lower bound, take any such source $X$ of order $R$. If $R<k$, uniform $k$-blocks would force independent fair bits, contrary to $\delta>0$. Thus $R\ge k$.
+For the lower bound, a source of order $R<k$ with uniform $k$-blocks must produce independent fair bits, contrary to $\delta>0$. Thus $R\ge k$.
 
-The logarithmic bound uses only the rates and full support. We find a context whose bias forces it to be rare, then bound how fast its prefix probabilities can fall.
+For the logarithmic bound, let $X$ be any stationary binary source of finite order $R$ with Shannon rate $1-\delta$ and min-entropy rate at most $b$. Denote by $M$ the largest transition probability among contexts of positive stationary probability. Every word of length $n\ge R$ has probability at most $M^{n-R}$. Hence $b\ge\hmin(X)\ge-\log M$ and $M\ge 2^{-b}=p$.
 
-Denote the largest transition probability by $M$. Every word of length $n\ge R$ has probability at most $M^{n-R}$, so $b\ge-\log M$ and $M\ge 2^{-b}=p$. Choose a context $w=(w_1,\ldots,w_R)$ attaining $M$. For $0\le j\le R$ let $\alpha_j=\Prb(X_1^j=w_1^j)$ be the probability of its length-$j$ prefix, with $\alpha_0=1$. The entropy deficit at $w$ is $1-\Hb(M)\ge\Delta$. Its contribution alone gives $\alpha_R\Delta\le\delta$.
+Choose a context $w=(w_1,\ldots,w_R)$ attaining $M$. For $0\le j\le R$ let $\alpha_j=\Prb(X_1^j=w_1^j)$ be the probability of its length-$j$ prefix, with $\alpha_0=1$. The entropy deficit at $w$ is $1-\Hb(M)\ge\Delta$. Its contribution alone gives $\alpha_R\Delta\le\delta$.
 
 For $0\le j<R$, let $r_j$ be the conditional probability of extending the prefix $w_1^j$ by $w_{j+1}$. Conditioning on just $j$ past bits gives $H(X_{j+1}\mid X_1^j)\ge1-\delta$. The average entropy deficit over all $j$-bit prefixes is therefore at most $\delta$. Keeping only the nonnegative contribution of $w_1^j$ gives
 \[
@@ -176,7 +219,7 @@ For $0<r<1$, compare $(r,1-r)$ with a fair coin using the squared Hellinger dist
  &\ge 2 - \sqrt{2r} - \sqrt{2(1-r)}
  = \bigl(\sqrt r - 2^{-1/2}\bigr)^2 + \bigl(\sqrt{1-r} - 2^{-1/2}\bigr)^2.
 \end{align*}
-With the second square dropped and $r=r_j=\alpha_{j+1}/\alpha_j$, multiplication by $\alpha_j$ gives
+The inequality extends by continuity to $[0,1]$. In particular, a prefix may have a unique continuation, with $r_j=1$. We keep the first square, substitute $r=r_j=\alpha_{j+1}/\alpha_j$ and multiply by $\alpha_j$ to obtain
 \[
  \bigl(\sqrt{\alpha_{j+1}}-2^{-1/2}\sqrt{\alpha_j}\bigr)^2
  \le \alpha_j\bigl(1-\Hb(r_j)\bigr)\ln 2
@@ -188,85 +231,141 @@ Hence $\sqrt{\alpha_{j+1}}\ge 2^{-1/2}\sqrt{\alpha_j}-\sqrt{\delta\ln 2}$. Itera
  \le \sqrt{\alpha_R}+\sqrt{\delta\ln 2}\sum_{m=0}^{R-1}2^{-m/2}
  \le \sqrt{\delta}\left(\Delta^{-1/2}+\frac{\sqrt{\ln 2}}{1-2^{-1/2}}\right).
 \]
-After squaring, the base-two logarithm of this bound reads $R\ge\log(1/\delta)-O_b(1)$. Together with $R\ge k$ this completes the proof.
+Squaring and taking logarithms gives $R\ge\log(1/\delta)-O_b(1)$. Together with $R\ge k$ this completes the proof.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:range}}\label{sec:proof}
 
-\subsection{Boundary cases and necessary conditions}\label{subsec:boundary}
-
 In Section~\ref{sec:memory}, the self-loop at $0^R$ attained the largest transition probability. On a general graph, the most probable transition may lead to a context from which it cannot be repeated. We therefore track the cost of a complete cycle.
 
-Take a source $X$ as in Theorem~\ref{thm:range} and write $X_{-\infty}^{k-1}$ for its entire past up to time $k-1$. By stationarity and conditioning,
-\[
- \HH(X)=H(X_k\mid X_{-\infty}^{k-1})\le H(X_k\mid X_1^{k-1})=s(\mu).
-\]
-Equality holds precisely when the last $k-1$ letters give the same conditional law for $X_k$ as the entire past. The $k$-block law then fixes this conditional law, so $X=P_\mu$.
+\subsection{Min-entropy rate as a minimum cycle mean}\label{subsec:boundary}
 
-If $s(\mu)=0$, every vertex of $G$ has just one outgoing edge. Strong connectivity makes $G$ a single directed cycle, and~\eqref{eq:range} reduces to $\{(0,0)\}$. Assume henceforth that $s(\mu)>0$.
+Fix an integer $R\ge k$. The context graph $G_R$ has the set $V_R$ of allowed $R$-words as its vertex set and one edge for each allowed $(R+1)$-word, from its $R$-prefix to its $R$-suffix. To connect two contexts, take a path in $G$ from the $(k-1)$-suffix of the first to the $(k-1)$-prefix of the second, then append the remaining letters of the second. Thus $G_R$ is strongly connected.
 
-Choose an integer $R\ge k$ at least as large as the memory of $X$. The context graph $G_R$ has the set $V_R$ of allowed $R$-words as its vertex set and one edge for each allowed $(R+1)$-word, from its $R$-prefix to its $R$-suffix. To connect two contexts, take a path in $G$ from the $(k-1)$-suffix of the first to the $(k-1)$-prefix of the second, then append the remaining letters of the second. Thus $G_R$ is strongly connected.
-
-\paragraph{Transition costs.}
 For any stationary order-$R$ source $Y$, write $\pi_Y(u)$ for the stationary probability of context $u$ and $P_Y(u'\mid u)$ for the probability of moving from $u$ to context $u'$. On each positive transition $e=(u,u')$ define its stationary flow and cost by
 \[
  \phi_Y(e)=\pi_Y(u)P_Y(u'\mid u), \qquad c_Y(e)=-\log P_Y(u'\mid u).
 \]
-Write $\mathcal G_Y$ for the graph of these transitions on contexts of positive probability. Full support gives $\mathcal G_X=G_R$ and $\phi_X(e)>0$ on every edge of $G_R$.
-
-Suppose $\mathcal G_Y$ is strongly connected. The Shannon rate $\HH(Y)=\sum_e\phi_Y(e)c_Y(e)$ is the stationary mean cost. For each simple directed cycle $\Gamma$ in $\mathcal G_Y$, let $|\Gamma|$ count its edges and $\bar c_Y(\Gamma)$ be its mean cost. The min-entropy rate is the smallest such mean,
+Write $\mathcal G_Y$ for the graph of these transitions on contexts of positive probability. The Shannon rate $\HH(Y)=\sum_e\phi_Y(e)c_Y(e)$ is the stationary mean cost, with the sum over the edges of $\mathcal G_Y$. For each simple directed cycle $\Gamma$ in $\mathcal G_Y$, let $|\Gamma|$ count its edges and let its mean cost be
 \[
- \hmin(Y)=\min_{\Gamma}\bar c_Y(\Gamma),
- \qquad
- \bar c_Y(\Gamma):=\frac{1}{|\Gamma|}\sum_{e\in \Gamma}c_Y(e),
+ \bar c_Y(\Gamma):=\frac{1}{|\Gamma|}\sum_{e\in \Gamma}c_Y(e).
 \]
-where the minimum includes self-loops. Kamath and Verd\'u~\cite{kamath} give this formula for irreducible aperiodic chains, and Blanco-Romero and Almenares Mendoza~\cite[Theorem~4]{context} treat binary sources including periodic ones.
 
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:cycle}
+If $\mathcal G_Y$ is strongly connected, the limit defining $\hmin(Y)$ exists and equals the smallest mean cost of a simple cycle, self-loops included,
+\[
+ \hmin(Y)=\min_{\Gamma}\bar c_Y(\Gamma).
+\]
+\end{lemma}
+
+Kamath and Verd\'u~\cite{kamath} give this formula for irreducible aperiodic chains, and Blanco-Romero and Almenares Mendoza~\cite[Theorem~4]{context} treat binary sources including periodic ones.
+
+\begin{proof}
 For a word $w$ of length $n\ge R$ with positive probability, $-\log\Prb(Y_1^n=w)$ equals the initial cost $-\log\pi_Y(w_1^R)$ plus the cost of an $(n-R)$-edge walk. Delete simple cycles from this walk until no vertex repeats. The remaining path has bounded length and nonnegative cost. Each deleted cycle costs at least $\min_\Gamma\bar c_Y(\Gamma)$ per edge on average. The word therefore costs at least $(n-R)\min_\Gamma\bar c_Y(\Gamma)-O(1)$, where $O(1)$ stays bounded as $n$ grows.
 
 Conversely, start on a minimizing cycle $\Gamma^*$ and follow it for $n-R$ steps. The initial context and the final incomplete turn cost $O(1)$, so the word costs $(n-R)\bar c_Y(\Gamma^*)+O(1)$. Dividing by $n$ and taking the limit proves the formula.
+\end{proof}
 
-\paragraph{Strict inequalities below the maximum.}
-A zero-cost cycle in $G_R$ would have transition probability one on every edge. By full support no other edge could leave any vertex on that cycle, so strong connectivity would force $G_R$ to equal the cycle. Every vertex of $G$ occurs as the $(k-1)$-suffix of some $R$-word and has the same number of outgoing edges as that context. Thus $G$ would also be a cycle, contradicting $s(\mu)>0$. We conclude that $\hmin(X)>0$.
+\subsection{Necessary conditions}
 
-The edge indicator $\mathbf{1}_\Gamma$ of a cycle $\Gamma$ equals one on $\Gamma$ and zero elsewhere. Every balanced probability flow is a convex combination of normalized cycle indicators $|\Gamma|^{-1}\mathbf{1}_\Gamma$. Follow positive edges until a vertex repeats, then subtract the smallest flow on the resulting cycle from each of its edges. This preserves balance and removes at least one positive edge, so the procedure terminates. Applying it to $\phi_X$ expresses $\HH(X)$ as an average of cycle means, each at least $\hmin(X)$.
+\begin{lemma}\label{lem:necessary}
+Let $X$ be a source as in Theorem~\ref{thm:range}.
+\begin{enumerate}
+\item[(i)] $\HH(X)\le s(\mu)$, with equality only if $X=P_\mu$.
+\item[(ii)] If $s(\mu)=0$, then $G$ is a single directed cycle and $\HH(X)=\hmin(X)=0$.
+\item[(iii)] If $s(\mu)>0$ and $\HH(X)<s(\mu)$, then $0<\hmin(X)<\HH(X)$.
+\end{enumerate}
+\end{lemma}
 
-If $\HH(X)=\hmin(X)$, every simple cycle must have the same mean cost. Since $\phi_X$ is positive on every edge, we can start the decomposition with any chosen cycle $\Gamma$ by subtracting $\gamma\mathbf{1}_\Gamma$ for small $\gamma>0$. This gives $\Gamma$ weight $\gamma|\Gamma|>0$ in the average. A mean cost strictly above $\hmin(X)$ on even one cycle would raise the average above $\hmin(X)$.
+\begin{proof}
+Write $X_{-\infty}^{k-1}$ for the entire past of $X$ up to time $k-1$. By Section~\ref{subsec:setting},
+\[
+ \HH(X)=H(X_k\mid X_{-\infty}^{k-1})\le H(X_k\mid X_1^{k-1})=H_\mu(X_k\mid X_1^{k-1})=s(\mu).
+\]
+Equality holds precisely when the last $k-1$ letters determine the conditional distribution of $X_k$ given the entire past. The $k$-block probabilities then fix all transitions, so $X=P_\mu$, proving (i).
+
+If $s(\mu)=0$, each vertex has one outgoing edge. Strong connectivity makes $G$ a single cycle. The source is periodic and both rates vanish, proving (ii).
+
+For (iii), choose $R\ge k$ at least as large as the memory of $X$. Full support gives $\mathcal G_X=G_R$ and $\phi_X(e)>0$ on every edge of $G_R$, so Lemma~\ref{lem:cycle} applies.
+
+A zero-cost cycle in $G_R$ would have transition probability one on every edge. By full support no other edge could leave any vertex on that cycle, so strong connectivity would force $G_R$ to equal the cycle. Each vertex of $G$ is the $(k-1)$-suffix of a context with the same outdegree. Hence $G$ would also be a cycle, contradicting $s(\mu)>0$. Thus $\hmin(X)>0$.
+
+The edge indicator $\mathbf{1}_\Gamma$ of a cycle $\Gamma$ equals one on $\Gamma$ and zero elsewhere. Every balanced probability flow is a convex combination of normalized cycle indicators $|\Gamma|^{-1}\mathbf{1}_\Gamma$. Follow positive edges until a vertex repeats and subtract the minimum flow on that cycle from each of its edges. Each step preserves balance and removes a positive edge. Decomposing $\phi_X$ this way expresses $\HH(X)$ as an average of cycle means, all at least $\hmin(X)$.
+
+If $\HH(X)=\hmin(X)$, every simple cycle has the same mean cost. Since $\phi_X$ is positive on every edge, we can start by subtracting a small flow $\gamma>0$ along any cycle $\Gamma$. Its weight $\gamma|\Gamma|$ is positive, so a larger mean on $\Gamma$ would raise $\HH(X)$ above $\hmin(X)$.
 
 \Needspace{10\baselineskip}
-The mean cost is therefore the same for every balanced probability flow on $G_R$. Use $P_\mu$ as an order-$R$ source, with stationary context law $\pi_{P_\mu}$ and transitions $P_\mu(u'\mid u)$. Its flow still averages the costs $c_X$ to $\HH(X)$. Applying Gibbs' inequality to each row, with the sums over edges of $G_R$, gives
+The mean cost is therefore the same for every balanced probability flow on $G_R$. Use $P_\mu$ as an order-$R$ source, with stationary context distribution $\pi_{P_\mu}$ and transitions $P_\mu(u'\mid u)$. Its flow still averages the costs $c_X$ to $\HH(X)$. Applying Gibbs' inequality to each row, with the sums over edges of $G_R$, gives
 \begin{align*}
  \HH(X)
  &= \sum_{u,u'}\pi_{P_\mu}(u)P_\mu(u'\mid u)\bigl(-\log P_X(u'\mid u)\bigr) \\
  &\ge \sum_{u,u'}\pi_{P_\mu}(u)P_\mu(u'\mid u)\bigl(-\log P_\mu(u'\mid u)\bigr)
  = \HH(P_\mu) = s(\mu).
 \end{align*}
-Combined with $\HH(X)\le s(\mu)$, this forces $\HH(X)=s(\mu)$ and hence $X=P_\mu$. Therefore every source in the class with $\HH(X)<s(\mu)$ satisfies $0<\hmin(X)<\HH(X)$.
+Combined with (i), this forces $\HH(X)=s(\mu)$, contrary to the assumption $\HH(X)<s(\mu)$. Hence $\hmin(X)<\HH(X)$.
+\end{proof}
 
-Equal mean costs on all cycles also identify $X$ directly. Fix a context $u_0$ and let $\psi(u)$ be the sum of $c_X-\hmin(X)$ along a path from $u_0$ to $u$ in $G_R$. A closed walk splits into simple cycles, on each of which this total vanishes. Two paths from $u_0$ to $u$, each followed by a common return path to $u_0$, therefore have the same total, so $\psi$ is well defined and $c_X(u,u')=\hmin(X)+\psi(u')-\psi(u)$ on every edge. The row sums of $P_X$ then make $2^{-\psi}$ a positive eigenvector of the adjacency matrix of $G_R$ with eigenvalue $2^{\hmin(X)}$. Hence $X$ is the Parry measure of maximal entropy on $G_R$~\cite{parry}.
+\Needspace{9\baselineskip}
+If $\HH(X)=\hmin(X)$, choose $R\ge k$ at least as large as the memory of $X$. Fix a context $u_0$ and let $\psi(u)$ be the sum of $c_X-\hmin(X)$ along a path from $u_0$ to $u$ in $G_R$. A closed walk splits into simple cycles, on each of which this total vanishes. Two paths from $u_0$ to $u$, each followed by a common return path to $u_0$, therefore have the same total, so $\psi$ is well defined and $c_X(u,u')=\hmin(X)+\psi(u')-\psi(u)$ on every edge.
 
-\subsection{Construction for interior rates}
+The row sums of $P_X$ make $2^{-\psi}$ a positive eigenvector of the adjacency matrix of $G_R$ with eigenvalue $2^{\hmin(X)}$. Hence a source with $\HH(X)=\hmin(X)$ is the Parry measure of maximal entropy on $G_R$~\cite{parry}.
 
-Fix a target $x_0=(\mu,a,b)$ with $0<b<a<s(\mu)$. We will replace the all-zero run of Section~\ref{sec:memory} by repetitions of a distinguished word $w^*$ that follows a closed walk in $G$. Imagine drawing independent words of a common length $L$ from a collection consisting of $w^*$ and about $2^{La}$ ordinary words with edge frequencies close to $\mu$. Give $w^*$ probability $2^{-Lb}$ and divide the remaining mass equally among the ordinary words.
+\subsection{Realization of interior pairs}\label{subsec:realization}
 
-Since $b<a$, the distinguished word is more probable than any ordinary word for large $L$, although its own probability tends to zero as $L$ grows. Repeating $w^*$ fixes the min-entropy rate at $b$ while its contribution to the block law and Shannon rate vanishes.
+\begin{proposition}\label{prop:realize}
+Assume $s(\mu)>0$. For every $0<b<a<s(\mu)$ there is a stationary source of finite Markov order with $k$-block distribution $\mu$, full support on $G$, Shannon rate $a$ and min-entropy rate $b$.
+\end{proposition}
 
-We must recover word boundaries from a finite window, give every allowed word positive probability and realize the target exactly. Section~\ref{subsec:markers} constructs a marker, and Section~\ref{subsec:words} computes the rates of the resulting source. Section~\ref{subsec:support} restores full support by a small perturbation. We vary the construction continuously near $x_0$ so that Brouwer's fixed-point theorem corrects all three coordinates at once.
+On $G$ we replace the all-zero run of Section~\ref{sec:memory} by repetitions of a word $w^*$ that follows a closed walk. Imagine drawing independent words of length $L$. Give $w^*$ probability $2^{-Lb}$ and divide the rest equally among about $2^{La}$ words with edge frequencies close to $\mu$. Since $b<a$, the most probable word is $w^*$ for large $L$, although its probability tends to zero. Repeating it fixes the min-entropy rate at $b$, while the other words account for almost all the Shannon entropy.
 
-The number of words in a collection is an integer, so we cannot vary it continuously with the target Shannon rate. We will instead choose several fixed collections and vary the probability of drawing from each. A simplex specifies these collections and its barycentric coordinates give their weights.
+A marker makes word boundaries visible in a finite window, giving the source finite memory (Appendices~\ref{app:markers} and~\ref{app:words}). We restore full support by a small perturbation. To control the min-entropy rate, we make every cycle through a previously unused context contain a transition of small probability (Appendix~\ref{app:support}).
 
-Let $\mathcal F\subset\mathbb R^E$ be the affine space of real edge weights of total mass one with equal incoming and outgoing weights at every vertex of $G$. For each strictly positive law $\nu\in\mathcal F$, define $P_\nu$ and $s(\nu)$ just as for $\mu$.
+We vary the Shannon rate continuously by mixing fixed collections of words. The mixing weights are barycentric coordinates in a simplex of nearby targets. The approximation is uniform, so Brouwer's fixed-point theorem gives an exact match.
 
-Give the space of triples $\mathcal A=\mathcal F\times\mathbb R^2$ the Euclidean norm $\|\cdot\|$ and write $\dim\mathcal A$ for its dimension. We seek a simplex with $\dim\mathcal A+1$ affinely independent vertices $x_i=(\nu_i,a_i,b_i)$, each specifying a block law and two rates in the same order as $x_0$. Since $\mu>0$ on $E$ and $s$ is continuous near $\mu$, we can choose these vertices so that $x_0$ lies in the interior, each $\nu_i>0$ on $E$ and
+\begin{proof}[Proof of Theorem~\ref{thm:range}]
+Lemma~\ref{lem:necessary} gives the unique maximizing source $P_\mu$ and confines all other pairs to $0<b<a<s(\mu)$. This region is empty if $s(\mu)=0$. Otherwise Proposition~\ref{prop:realize} realizes every pair in it, proving~\eqref{eq:range}.
+\end{proof}
+
+\section{Discontinuity of the min-entropy rate}\label{sec:discussion}
+
+In the binary construction of Section~\ref{sec:memory}, fix the copy probability $1/2<p<1$ on the exceptional suffix and set $q=1/2$ elsewhere. As $R$ grows, every fixed block distribution eventually becomes uniform. The self-loop at $0^R$ keeps the min-entropy rate at $-\log p$, even as the Shannon deficit $2^{1-R}\Delta$ tends to zero by~\eqref{eq:deficit}.
+
+The same discontinuity occurs at every maximizing source $P_\mu$ with $s(\mu)>0$. For $\ell>k$, its $\ell$-block distribution $\mu_\ell$ has the strongly connected graph $G_{\ell-1}$ of Section~\ref{subsec:boundary}. Since $P_\mu$ has order $k-1$, extending $\mu_\ell$ gives $P_{\mu_\ell}=P_\mu$ and $s(\mu_\ell)=s(\mu)$.
+
+Fix a min-entropy rate $0<b<s(\mu)$ and choose Shannon rates $a_\ell$ increasing to $s(\mu)$ with $b<a_\ell<s(\mu)$. Theorem~\ref{thm:range} applied to $\mu_\ell$ gives a source $Y^{(\ell)}$ with these rates that agrees with $P_\mu$ on all blocks through length $\ell$. Each finite-dimensional distribution therefore agrees exactly with that of $P_\mu$ for all sufficiently large $\ell$.
+
+Write $m_{n,\ell}$ for the min-entropy per symbol of an $n$-letter block from $Y^{(\ell)}$. It tends to $b$ as $n$ grows at fixed $\ell$, but equals the value for $P_\mu$ whenever $\ell\ge n$. Consequently
+\[
+ \lim_{\ell\to\infty}\lim_{n\to\infty}m_{n,\ell}=b,
+ \qquad
+ \lim_{n\to\infty}\lim_{\ell\to\infty}m_{n,\ell}=\hmin(P_\mu).
+\]
+The limits differ whenever $b\ne\hmin(P_\mu)$, even though the Shannon rates converge to $\HH(P_\mu)$.
+
+Each $Y^{(\ell)}$ needs memory at least $\ell$, since its $\ell$-block probabilities would otherwise force it to equal $P_\mu$. Even with just $\mu$ prescribed, memory must diverge as $a$ approaches $s(\mu)$ at fixed $b\ne\hmin(P_\mu)$.
+
+Suppose instead that the memory stays bounded by $R\ge k$ along a sequence. Pass to a convergent subsequence of the $(R+1)$-block distributions. In the limit, the conditional entropy given $R$ letters is $s(\mu)$ by continuity. By stationarity and conditioning, the same holds for every past length from $k-1$ to $R$. Equality forces the conditional probabilities to agree with those of $P_\mu$. The chain rule then gives the same $(R+1)$-block distribution as for $P_\mu$. Every allowed context has positive limiting probability, so transitions converge. The minimum of the finitely many cycle means then converges, forcing $b=\hmin(P_\mu)$ by Lemma~\ref{lem:cycle}.
+
+Theorem~\ref{thm:memory} gives the growth rate for uniform binary blocks. For general $\mu$ and fixed $0<b<s(\mu)$ with $b\ne\hmin(P_\mu)$, is the minimum memory of order $\log(1/(s(\mu)-a))$ as $a$ approaches $s(\mu)$ from below?
+
+\clearpage
+\appendix
+
+\section{Construction for Proposition~\ref{prop:realize}}\label{app:construction}
+
+Fix a target $x_0=(\mu,a,b)$ with block distribution $\mu$, Shannon rate $a$ and min-entropy rate $b$, where $0<b<a<s(\mu)$. Let $\mathcal F\subset\mathbb R^E$ be the affine space of real edge weights of total mass one with equal incoming and outgoing weights at every vertex of $G$. For positive $\nu\in\mathcal F$, define $P_\nu$ and $s(\nu)$ as for $\mu$.
+
+Use the Euclidean norm $\|\cdot\|$ on edge weights and on triples in $\mathcal A=\mathcal F\times\mathbb R^2$. Let $x_i=(\nu_i,a_i,b_i)$, $1\le i\le\dim\mathcal A+1$, be the vertices of a simplex in $\mathcal A$. The coordinates have the same meaning as in $x_0$. Since $\mu>0$ on $E$ and $s$ is continuous near $\mu$, we can choose these vertices so that $x_0$ lies in the interior, each $\nu_i>0$ on $E$ and
 \begin{equation}\label{eq:simplex}
  0<\min_i b_i\le\max_i b_i<\min_i a_i\le\max_i a_i<\min_i s(\nu_i).
 \end{equation}
-Choose $\eta>0$ small enough that the closed ball $B$ of radius $\eta$ about $x_0$ lies in the interior of the simplex. Each $x\in B$ represents a nearby target with block law $\nu_x$, Shannon rate $a_x$ and min-entropy rate $b_x$. The barycentric coordinates $\lambda_i(x)$ are continuous in $x$ and uniquely determined by
+Choose $\eta>0$ small enough that the closed ball $B$ of radius $\eta$ about $x_0$ lies in the interior of the simplex. Each $x\in B$ represents a nearby target with block distribution $\nu_x$, Shannon rate $a_x$ and min-entropy rate $b_x$. The barycentric coordinates $\lambda_i(x)$ are continuous in $x$ and uniquely determined by
 \[
  \lambda_i(x)>0,\qquad \sum_i\lambda_i(x)=1,\qquad x=(\nu_x,a_x,b_x)=\sum_i\lambda_i(x)x_i.
 \]
 
-\subsection{Synchronized words with prescribed edge frequencies}\label{subsec:markers}
+\subsection{Synchronized words with prescribed edge frequencies}\label{app:markers}
 
 Since $s(\mu)>0$, some vertex $\omega$ has at least two outgoing edges. Follow each of two such edges by a shortest path back to $\omega$. This gives simple cycles $C$ and $D$ with different first edges, neither of which visits $\omega$ at an intermediate step.
 
@@ -274,7 +373,7 @@ The period $d_G$ of $G$ is the greatest common divisor of its cycle lengths. Tak
 \[
  W = D\,C^m\,D\,U,
 \]
-where $C^m$ denotes $m$ traversals of $C$. Cut $U$ at each return to $\omega$ and exclude runs of $m$ consecutive copies of $C$ among these excursions. Each $W$ has length $L=2|D|+m|C|+n=n+O(\sqrt n)$. Here $O(\sqrt n)$ is bounded in magnitude by a constant times $\sqrt n$.
+where $C^m$ denotes $m$ traversals of $C$. Cut $U$ at each return to $\omega$ and exclude runs of $m$ consecutive copies of $C$ among these excursions. Each $W$ has length $L=2|D|+m|C|+n=n+O(\sqrt n)$, since the cycle lengths $|C|$ and $|D|$ are fixed.
 
 Starting from $\omega$, the appended letters determine the walk uniquely since each new letter identifies the next edge. For $L\ge k-1$ the final $k-1$ letters of each word spell $\omega$.
 
@@ -283,9 +382,9 @@ In a bi-infinite concatenation of these words, the last $k-1$ letters identify t
 
 Set $R=2L+k$. The first $k-1$ letters of an $R$-letter window identify a vertex, leaving $2L+1$ visible edges. These contain at least one complete word and hence a complete marker. Its position determines the phase, the number of letters since the most recent word boundary. The prefix of the current word has length less than $L$, so it too lies in the window.
 
-To count the words available for each simplex vertex $x_i$, run $P_{\nu_i}$ from $\omega$. Denote the stationary vertex law by $\pi_{\nu_i}$ and the law of an $n$-step walk $U$ started at $\omega$ by $\Prb_{\nu_i,\omega}$, before imposing the return and marker conditions. As $n$ grows through multiples of $d_G$, the probability of being back at $\omega$ at time $n$ tends to $d_G\pi_{\nu_i}(\omega)>0$ by irreducibility and periodicity.
+For each simplex vertex $x_i$, let $\pi_{\nu_i}$ be the stationary vertex distribution of $P_{\nu_i}$. Write $\Prb_{\nu_i,\omega}$ for the probabilities of $n$-step walks starting at $\omega$ under $P_{\nu_i}$, before imposing the return and marker conditions. As $n$ grows through multiples of $d_G$, the probability of being back at $\omega$ at time $n$ tends to $d_G\pi_{\nu_i}(\omega)>0$ by irreducibility and periodicity.
 
-The probability $\kappa_i$ of following $C$ once from $\omega$ is strictly less than one because another outgoing edge has positive probability. At any given time the probability of starting $m$ consecutive copies of $C$ is at most $\kappa_i^m$. A union bound gives probability at most $n\kappa_i^m\to0$ of such a run in $U$.
+Let $\kappa_i$ be the probability of following $C$ once from $\omega$. A second outgoing edge has positive probability, so $\kappa_i<1$. A run of $m$ copies of $C$ has probability at most $\kappa_i^m$ at each start, hence at most $n\kappa_i^m\to0$ anywhere in $U$.
 
 The empirical frequency vector $\hat\nu(U)$ has entries $\hat\nu(U)(e)$ equal to the fraction of steps traversing edge $e$. By the ergodic theorem for irreducible finite Markov chains, we can choose tolerances $\xi_n\downarrow0$ common to the finitely many $i$ so that $\|\hat\nu(U)-\nu_i\|\le\xi_n$ with probability tending to one.
 
@@ -299,7 +398,7 @@ because $\sum_e\nu_i(e)\log P_{\nu_i}(e)=-s(\nu_i)$. Here $o(1)$ tends to zero a
 
 We need $N_i=\lceil 2^{La_i}\rceil$ words for each simplex vertex $x_i$. Since $s(\nu_i)>\max_j a_j$ by~\eqref{eq:simplex} and $L=n+O(\sqrt n)$, each collection eventually contains more than $1+\sum_j N_j$ words. We can choose disjoint groups $\mathcal W_i$ of size $N_i$ and an extra word $w^*$ outside all groups, even if some $\nu_i$ coincide. The marker occupies only an $O(L^{-1/2})$ fraction of each word, so the edge frequencies in $\mathcal W_i$ are $\nu_i+o(1)$.
 
-\subsection{Word distribution and finite-order Markov representation}\label{subsec:words}
+\subsection{Word distribution and finite-order Markov representation}\label{app:words}
 
 Fix $x=(\nu_x,a_x,b_x)\in B$ and abbreviate $\lambda_i=\lambda_i(x)$. Let $\mathcal W=\{w^*\}\cup\bigcup_i\mathcal W_i$ be the collection of selected words. To define the word distribution $Q_x$, reserve probability $\beta=2^{-Lb_x}$ for $w^*$ and split the remaining mass among the groups in proportions $\lambda_i$, uniformly within each group, so that
 \[
@@ -312,7 +411,7 @@ All weights are positive throughout $B$. By~\eqref{eq:simplex} and the barycentr
 
 Since $\beta\le 2^{-L\min_j b_j}$ tends to zero uniformly on $B$, the mean edge frequencies under $Q_x$ are $\sum_i\lambda_i\nu_i+o(1)=\nu_x+o(1)$.
 
-Let $Z$ record the group index $i$ of the chosen word, with $Z=0$ for $w^*$. For $i>0$ the conditional entropy given $Z=i$ is $\log N_i$, and for $Z=0$ it is zero. As $H(Z)\le\log(\dim\mathcal A+2)$, the entropy chain rule gives
+Let $Z$ record the group index $i$ of the chosen word, with $Z=0$ for $w^*$. The conditional entropy of the word given $Z=i$ is $\log N_i$ for $i>0$ and zero for $i=0$. As $H(Z)\le\log(\dim\mathcal A+2)$, the entropy chain rule gives
 \[
  \frac{H(Q_x)}{L}
  = \frac{H(Z)}{L} + (1-\beta)\sum_i \lambda_i\frac{\log\lceil 2^{La_i}\rceil}{L}
@@ -320,9 +419,9 @@ Let $Z$ record the group index $i$ of the chosen word, with $Z=0$ for $w^*$. For
 \]
 where the $o(1)$ error vanishes uniformly on $B$ as $L\to\infty$.
 
-Construct the source $X=X^{(x)}$ by concatenating independent words drawn from $Q_x$ in both directions. The phase $\theta$ counts the letters of the current word preceding time $1$, so $\theta=0$ means that $X_1$ starts a word. Choosing $\theta$ uniformly from $\{0,\dots,L-1\}$ independently of the words makes the source stationary. Denote its law by $\Prb_x$.
+Construct the source $X=X^{(x)}$ by concatenating independent words drawn from $Q_x$ in both directions. The phase $\theta$ counts the letters of the current word preceding time $1$, so $\theta=0$ means that $X_1$ starts a word. Choosing $\theta$ uniformly from $\{0,\dots,L-1\}$ independently of the words makes the source stationary. Write $\Prb_x$ for probabilities under this construction.
 
-Since every word ends with the $(k-1)$-word $\omega$, the $L$ consecutive $k$-blocks ending in the next word trace precisely its $L$ edges, even across the join. Averaging over the phase shows that the $k$-block law is the mean edge frequency vector $\nu_x+o(1)$.
+Since every word ends with the $(k-1)$-word $\omega$, the $L$ consecutive $k$-blocks ending in the next word trace precisely its $L$ edges, even across the join. Averaging over the phase shows that the $k$-block distribution is the mean edge frequency vector $\nu_x+o(1)$.
 
 Fix a block length $T\ge L$. At a given phase, $X_1^T$ contains $T/L+O(1)$ complete independent words and at most two partial words. Hence $H(X_1^T\mid\theta)=(T/L)H(Q_x)+O(L)$. Removing the conditioning changes this entropy by at most $H(\theta)=\log L$. Letting $T\to\infty$ at fixed $L$ gives $\HH(X)=H(Q_x)/L$, which is $a_x+o(1)$ as $L\to\infty$.
 
@@ -333,11 +432,11 @@ Once the phase is known, specifying a word $w$ of length $T$ fixes at least $\lf
  \le \max_w\Prb_x(X_1^T=w)
  \le \beta^{\lfloor T/L\rfloor-1}.
 \]
-Applying $-\frac1T\log$ and letting $T\to\infty$ at fixed $L$, we conclude that $\hmin(X)=-\frac1L\log\beta=b_x$ exactly.
+Taking negative logarithms, dividing by $T$ and letting $T\to\infty$ at fixed $L$, we conclude that $\hmin(X)=-\frac1L\log\beta=b_x$ exactly.
 
-The marker from Section~\ref{subsec:markers} makes the phase and the prefix of the current word observable from the last $R=2L+k$ letters. Since successive words are independent, these two pieces of information determine the conditional law of the next letter given the entire past, and $X^{(x)}$ has Markov order at most $R$.
+The marker from Appendix~\ref{app:markers} makes the phase and the prefix of the current word observable from the last $R=2L+k$ letters. Since successive words are independent, these two pieces of information determine the conditional distribution of the next letter given the entire past, and $X^{(x)}$ has Markov order at most $R$.
 
-The set $\mathcal S\subset V_R$ of occurring $R$-words is the same for all $x\in B$, since every word in $\mathcal W$ always has positive weight. The chain on $\mathcal S$ is irreducible because any two finite concatenations of words in $\mathcal W$ can follow one another.
+The set $\mathcal S\subseteq V_R$ of occurring $R$-words is the same for all $x\in B$, since every word in $\mathcal W$ always has positive weight. The chain on $\mathcal S$ is irreducible because any two finite concatenations of words in $\mathcal W$ can follow one another.
 
 For a context $u\in\mathcal S$ and a letter $c$, write $uc$ for their concatenation. The conditional probability of appending $c$ after $u$ is
 \[
@@ -345,9 +444,9 @@ For a context $u\in\mathcal S$ and a letter $c$, write $uc$ for their concatenat
 \]
 Both probabilities are polynomials in the weights $Q_x(w)$, obtained by summing over the finitely many phases and word choices that produce the block. The denominator is positive throughout $B$, so the transition probabilities vary continuously with $x$.
 
-\subsection{Full support and exact realization}\label{subsec:support}
+\subsection{Full support and exact realization}\label{app:support}
 
-Some allowed $R$-words may lie outside $\mathcal S$. A deterministic cycle on these unused states would initially be unreachable. A small perturbation restoring full support would make it reachable with transition probabilities close to one. Its mean cost would tend to zero, forcing the min-entropy rate toward zero as well.
+Some allowed $R$-words may lie outside $\mathcal S$. A deterministic cycle on these unused states would initially be unreachable from $\mathcal S$. A small perturbation restoring full support would make it reachable with transition probabilities close to one. Its mean cost would tend to zero, forcing the min-entropy rate toward zero as well.
 
 We avoid such cycles by routing each unused state back to $\mathcal S$. Since $G_R$ is strongly connected, each state $u\in V_R\setminus\mathcal S$ has a successor one step closer to $\mathcal S$ in directed path distance. Choose one such successor independently of $x$. Define the transition kernel $P_{x,0}$ to follow these choices outside $\mathcal S$ and to agree with the kernel of $X^{(x)}$ inside it. Let $K$ choose uniformly among the allowed successors of each state in $G_R$. For a mixing weight $\varepsilon\in[0,1]$, set
 \[
@@ -355,40 +454,46 @@ We avoid such cycles by routing each unused state back to $\mathcal S$. Since $G
 \]
 For $\varepsilon>0$ every allowed transition has positive probability, so the chain is irreducible with full support on $G$. Applied to a kernel, $\HH$ and $\hmin$ denote the rates of its stationary source.
 
-Write $F_\varepsilon(x)$ for the triple of the stationary $k$-block law and the two rates of $P_{x,\varepsilon}$, in the order used for $x_0$. Stationarity places the first coordinate in $\mathcal F$, so $F_\varepsilon(x)\in\mathcal A$.
+Let $F_\varepsilon(x)$ consist of the stationary $k$-block distribution of $P_{x,\varepsilon}$, its Shannon rate and its min-entropy rate, in that order. Stationarity places the first coordinate in $\mathcal F$, so $F_\varepsilon(x)\in\mathcal A$.
 
-The stationary law $\pi_{x,\varepsilon}$ on $V_R$ is unique even at $\varepsilon=0$, since every unused state then enters $\mathcal S$ in finitely many steps and never leaves. Hence $F_0(x)$ is the triple for $X^{(x)}$.
+The stationary distribution $\pi_{x,\varepsilon}$ on $V_R$ is unique even at $\varepsilon=0$. From any unused state the chain then enters $\mathcal S$ in finitely many steps and stays there. Hence $F_0(x)$ is the triple for $X^{(x)}$.
 
-Consider a sequence $(x^{(j)},\varepsilon^{(j)})\to(x,\varepsilon)$ in $B\times[0,1]$. Any limit point $\pi^*$ of the stationary laws satisfies $\pi^*P_{x,\varepsilon}=\pi^*$ by continuity of the kernel. Uniqueness gives $\pi^*=\pi_{x,\varepsilon}$, so compactness of the probability simplex implies convergence of the whole sequence. This proves continuity of the block law and of the Shannon rate $\sum_{u\in V_R}\pi_{x,\varepsilon}(u)H(P_{x,\varepsilon}(\cdot\mid u))$.
+Consider a sequence of parameter pairs $(x^{(j)},\varepsilon^{(j)})\to(x,\varepsilon)$ in $B\times[0,1]$. Any limit point $\pi^*$ of the stationary distributions satisfies $\pi^*P_{x,\varepsilon}=\pi^*$ by continuity of the kernel. Uniqueness gives $\pi^*=\pi_{x,\varepsilon}$, so compactness of the probability simplex implies convergence of the whole sequence. This proves continuity of the block probabilities and of the Shannon rate $\sum_{u\in V_R}\pi_{x,\varepsilon}(u)H(P_{x,\varepsilon}(\cdot\mid u))$, where $P_{x,\varepsilon}(\cdot\mid u)$ is the distribution of the next context given $u$.
 
 Write $P_{x,\varepsilon}(e)$ for the probability of transition $e$ in $G_R$. Define $g(x,\varepsilon)$ as the largest geometric mean of these probabilities over simple cycles $\Gamma$ in $G_R$,
 \[
  g(x,\varepsilon) = \max_{\Gamma}\left(\prod_{e\in \Gamma} P_{x,\varepsilon}(e)\right)^{1/|\Gamma|}.
 \]
-This finite maximum is continuous. For $\varepsilon>0$ the cycle formula in Section~\ref{subsec:boundary} gives $\hmin(P_{x,\varepsilon})=-\log g(x,\varepsilon)$.
+This finite maximum is continuous. For $\varepsilon>0$, Lemma~\ref{lem:cycle} gives $\hmin(P_{x,\varepsilon})=-\log g(x,\varepsilon)$.
 
-At $\varepsilon=0$, a cycle that visits an unused state must have product zero, because along positive transitions outside $\mathcal S$ the distance to $\mathcal S$ strictly decreases and no positive transition leaves $\mathcal S$. Only cycles inside $\mathcal S$ can contribute to the maximum. The cycle formula on this recurrent class gives
+At $\varepsilon=0$, a cycle that visits an unused state must have product zero, because along positive transitions outside $\mathcal S$ the distance to $\mathcal S$ strictly decreases and no positive transition leaves $\mathcal S$. Only cycles inside $\mathcal S$ can contribute to the maximum. Lemma~\ref{lem:cycle} on this recurrent class gives
 \[
  g(x,0)=2^{-\hmin(X^{(x)})}=2^{-b_x}>0.
 \]
 Thus $-\log g$ is continuous and equals the min-entropy rate throughout $B\times[0,1]$.
 
 \Needspace{12\baselineskip}
-\paragraph{Exact realization.}
-It remains to match all three coordinates exactly. Choose $L$ large enough that $\|F_0(x)-x\|<\eta/2$ throughout $B$, using the uniform estimates in Section~\ref{subsec:words}. Fix this $L$. Uniform continuity on $B\times[0,1]$ gives an $\varepsilon>0$ with $\|F_\varepsilon(x)-F_0(x)\|<\eta/2$ throughout $B$.
+Choose $L$ large enough that $\|F_0(x)-x\|<\eta/2$ throughout $B$, using the uniform estimates in Appendix~\ref{app:words}. Fix this $L$. Uniform continuity on $B\times[0,1]$ gives an $\varepsilon>0$ with $\|F_\varepsilon(x)-F_0(x)\|<\eta/2$ throughout $B$.
 
 Subtracting the error vector $F_\varepsilon(x)-x$ from the target $x_0$ gives the continuous map
 \[
  x\mapsto x_0 + x - F_\varepsilon(x).
 \]
-Its values lie within distance $\eta$ of $x_0$, so it sends $B$ into itself. Brouwer's fixed-point theorem gives a point $x^*\in B$ that the map fixes, or equivalently $F_\varepsilon(x^*)=x_0$. The source with kernel $P_{x^*,\varepsilon}$ has finite memory and full support on $G$, and realizes the prescribed triple $(\mu,a,b)$. \hfill$\square$
+Its values lie within distance $\eta$ of $x_0$, so it sends $B$ into itself. Brouwer's fixed-point theorem gives a point $x^*\in B$ that the map fixes, or equivalently $F_\varepsilon(x^*)=x_0$. The source with kernel $P_{x^*,\varepsilon}$ has finite memory and full support on $G$, and realizes the prescribed triple $(\mu,a,b)$. This proves Proposition~\ref{prop:realize}. \hfill$\square$
 
-\paragraph{About this note.}
+\section*{About this note}
 The questions and research direction are mine. Much of the mathematics,
 including the proofs and their presentation, was developed by GPT-6.3 Astra
 with help from Gemini 4 Neon.
 
-\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\clearpage
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{skorski} M. Sk\'orski,
+``Learning finite-memory binary sources,''
+2026, \href{https://arxiv.org/abs/2610.40845}{arXiv:2610.40845}.
+\bibitem{crespi} V. Crespi, G. Cybenko, and A. Giani,
+``Attacking and defending covert channels and behavioral models,''
+2011, \href{https://arxiv.org/abs/1104.5071}{arXiv:1104.5071}.
 \bibitem{goldstein} S. Goldstein, T. Kuna, J. L. Lebowitz, and E. R. Speer,
 ``\href{https://doi.org/10.1007/s10955-016-1595-8}{Translation invariant extensions of finite volume measures},''
 \emph{J. Stat. Phys.}, vol.~166, pp.~765--782, 2017.
